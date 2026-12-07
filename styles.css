@@ -509,7 +509,67 @@ section[id] {
   color: var(--text-muted);
 }
 
-/* Terminal Card */
+/* Founder Card + Terminal Card */
+.hero-visual {
+  display: grid;
+  gap: 14px;
+}
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.founder-avatar {
+  width: 76px;
+  height: 92px;
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.founder-avatar:hover {
+  transform: scale(1.03);
+  border-color: var(--accent-light);
+}
+.founder-info {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+.founder-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.founder-name-row strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.founder-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--accent-light);
+}
+.founder-links a:hover {
+  text-decoration: underline;
+}
+
 .terminal-card {
   background: #0d1322;
   border: 1px solid rgba(148, 163, 184, 0.22);
@@ -2608,12 +2668,25 @@ section[id] {
   .print-masthead {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 16px;
     padding: 0 0 14px;
     margin: 0 24px 16px;
     border-bottom: 2px solid #0f172a;
     color: #000;
+  }
+  .print-masthead-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .print-avatar {
+    width: 62px;
+    height: 74px;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 1px solid #cbd5e1;
   }
   .print-masthead h1 {
     font-size: 1.65rem;
