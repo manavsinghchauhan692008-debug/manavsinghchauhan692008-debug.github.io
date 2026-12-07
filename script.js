@@ -712,9 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Watch 1-Min Seva Highlights Video', hint: 'Modal', run: () => document.getElementById('openVideoBtn')?.click() },
     { label: 'Toggle Dark / Light Theme', hint: 'Appearance', run: () => themeToggle?.click() },
     { label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/manavsinghchauhan692008-debug', '_blank', 'noopener,noreferrer') },
-    { label: 'Copy Phone Number (+91 8679247028)', hint: 'Clipboard', run: () => copyText('+91 8679247028', 'Copied: +91 8679247028') },
     { label: 'Copy Personal Email', hint: 'Clipboard', run: () => copyText('manavsinghchauhan692008@gmail.com', 'Copied: manavsinghchauhan692008@gmail.com') },
-    { label: 'Copy University Student Email', hint: 'Clipboard', run: () => copyText('hd.sc.u4cse26032@hd.students.amrita.edu', 'Copied: hd.sc.u4cse26032@hd.students.amrita.edu') },
     { label: 'Save Portfolio as PDF', hint: 'Print', run: () => window.print() }
   ];
 
