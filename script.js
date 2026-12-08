@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyTheme(theme) {
     html.setAttribute('data-theme', theme);
     if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#020204' : '#fafafa');
     localStorage.setItem('msc_portfolio_theme', theme);
   }
 
@@ -718,6 +719,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Download 1-Page Formal Resume (PDF)', hint: 'PDF', run: () => window.open(document.getElementById('resumeDownloadBtn')?.getAttribute('href') || 'Manav-Singh-Chauhan-Resume.pdf', '_blank', 'noopener,noreferrer') },
     { label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/manavsinghchauhan692008-debug', '_blank', 'noopener,noreferrer') },
     { label: 'Copy Personal Email', hint: 'Clipboard', run: () => copyText('manavsinghchauhan692008@gmail.com', 'Copied: manavsinghchauhan692008@gmail.com') },
+    { label: 'Copy Live Portfolio URL', hint: 'Share', run: () => copyText('https://manavsinghchauhan692008-debug.github.io/', 'Copied: https://manavsinghchauhan692008-debug.github.io/') },
     { label: 'Save Portfolio as PDF', hint: 'Print', run: () => window.print() }
   ];
 
