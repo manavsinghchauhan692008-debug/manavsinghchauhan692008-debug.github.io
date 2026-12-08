@@ -715,6 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Jump to Social Service & Yoga Club', hint: '#social-service', run: () => location.assign('#social-service') },
     { label: 'Watch 1-Min Seva Highlights Video', hint: 'Modal', run: () => document.getElementById('openVideoBtn')?.click() },
     { label: 'Toggle Dark / Light Theme', hint: 'Appearance', run: () => themeToggle?.click() },
+    { label: 'Download 1-Page Formal Resume (PDF)', hint: 'PDF', run: () => window.open(document.getElementById('resumeDownloadBtn')?.getAttribute('href') || 'Manav-Singh-Chauhan-Resume.pdf', '_blank', 'noopener,noreferrer') },
     { label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/manavsinghchauhan692008-debug', '_blank', 'noopener,noreferrer') },
     { label: 'Copy Personal Email', hint: 'Clipboard', run: () => copyText('manavsinghchauhan692008@gmail.com', 'Copied: manavsinghchauhan692008@gmail.com') },
     { label: 'Save Portfolio as PDF', hint: 'Print', run: () => window.print() }

@@ -2721,12 +2721,15 @@ section[id] {
     text-align: right;
     font-family: 'JetBrains Mono', monospace;
   }
-  .navbar, .bg-glow, .hero-cta, .tech-controls, .contact-actions, .quick-compose, .mode-bar, .sim-toggles, .route-stepper, .lab-controls, .toast, .scroll-progress, .section-rail, .back-to-top, .video-modal, .lightbox, .cmd-modal {
+  .navbar, .bg-glow, .hero-cta, .hero-visual, .tech-controls, .contact-actions, .quick-compose, .mode-bar, .mode-panel[data-panel="demo"], .sim-toggles, .route-stepper, .lab-controls, .toast, .scroll-progress, .section-rail, .back-to-top, .video-modal, .lightbox, .cmd-modal, .btn {
     display: none !important;
   }
-  .mode-panel {
+  .section {
+    padding: 16px 0 !important;
+  }
+  .mode-panel[data-panel="arch"] {
     display: block !important;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   body {
     background: #fff !important;
@@ -2736,8 +2739,10 @@ section[id] {
     opacity: 1 !important;
     transform: none !important;
   }
-  .featured-project, .skill-card, .workshop-card, .mini-card, .course-item {
+  .featured-project, .skill-card, .workshop-card, .mini-card, .course-item, .social-card {
     break-inside: avoid;
     box-shadow: none !important;
+    background: #fff !important;
+    border-color: #cbd5e1 !important;
   }
 }

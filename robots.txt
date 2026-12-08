@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manavsinghchauhan692008-debug.github.io/sitemap.xml
