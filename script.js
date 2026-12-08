@@ -504,7 +504,11 @@ document.addEventListener('DOMContentLoaded', () => {
     lbImg.src = item.getAttribute('src') || '';
     lbImg.alt = item.getAttribute('alt') || '';
     lbCap.textContent = item.getAttribute('alt') || '';
-    lbCounter.textContent = `${currentImgIdx + 1} / ${triggers.length}`;
+    const multi = triggers.length > 1;
+    lbPrev.style.display = multi ? '' : 'none';
+    lbNext.style.display = multi ? '' : 'none';
+    lbCounter.style.display = multi ? '' : 'none';
+    lbCounter.textContent = multi ? `${currentImgIdx + 1} / ${triggers.length}` : '';
   }
 
   function closeLightbox() {
