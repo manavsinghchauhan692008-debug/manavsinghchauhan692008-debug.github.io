@@ -2108,16 +2108,22 @@ section[id] {
   }
 }
 .cert-preview-card {
-  height: 220px;
+  height: auto;
+  aspect-ratio: 14 / 10;
   border-radius: 10px;
   border: 1px solid rgba(99, 102, 241, 0.32);
   background: linear-gradient(145deg, #090c17, #05060a);
-  padding: 16px 18px;
+  padding: 20px 22px;
   margin-bottom: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #e2e8f0;
+}
+.workshop-card .card-links,
+.workshop-card > .text-link {
+  margin-top: auto;
+  padding-top: 6px;
 }
 .cert-preview-top,
 .cert-preview-foot {
