@@ -29,13 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeIcon = document.getElementById('themeIcon');
 
   function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    if (themeIcon) themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#020204' : '#fafafa');
-    localStorage.setItem('msc_portfolio_theme', theme);
+    const safeTheme = theme === 'light' ? 'light' : 'dark';
+    html.setAttribute('data-theme', safeTheme);
+    if (themeIcon) themeIcon.textContent = safeTheme === 'dark' ? '☀️' : '🌙';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', safeTheme === 'dark' ? '#020204' : '#fafafa');
+    try {
+      localStorage.setItem('msc_portfolio_theme', safeTheme);
+    } catch {}
   }
 
-  applyTheme(localStorage.getItem('msc_portfolio_theme') || 'dark');
+  let savedTheme = 'dark';
+  try {
+    savedTheme = localStorage.getItem('msc_portfolio_theme') || 'dark';
+  } catch {}
+  applyTheme(savedTheme);
   themeToggle?.addEventListener('click', () => {
     applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
@@ -680,8 +687,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     launchMailBtn?.addEventListener('click', () => {
-      const tpl = TOPIC_TEMPLATES[activeTopic];
-      const extra = (composeNote?.value || '').trim();
+      const tpl = TOPIC_TEMPLATES[activeTopic] || TOPIC_TEMPLATES.internship;
+      const extra = (composeNote?.value || '').trim().slice(0, 500);
       const fullBody = extra ? `${tpl.body}\n\nNote: ${extra}\n\nBest,` : `${tpl.body}\n\nBest,`;
       const mailto = `mailto:manavsinghchauhan692008@gmail.com?subject=${encodeURIComponent(tpl.subject)}&body=${encodeURIComponent(fullBody)}`;
       window.location.href = mailto;
