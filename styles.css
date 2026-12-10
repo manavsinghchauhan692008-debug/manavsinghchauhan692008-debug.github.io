@@ -1713,6 +1713,17 @@ section[id] {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
   filter: brightness(1.05);
 }
+.card-photo.cert-thumb {
+  height: auto;
+  aspect-ratio: 14 / 10;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+}
+.card-photo.cert-thumb:hover {
+  filter: none;
+}
 .card-links {
   display: flex;
   flex-wrap: wrap;
