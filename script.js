@@ -461,6 +461,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Upgraded Photo Lightbox (Caption + Prev/Next + Keyboard)
   const triggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+  let activeGallery = [];
   let currentImgIdx = 0;
 
   const lightbox = document.createElement('div');
@@ -500,16 +501,17 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(lightbox);
 
   function renderLightbox(index) {
-    currentImgIdx = (index + triggers.length) % triggers.length;
-    const item = triggers[currentImgIdx];
+    if (!activeGallery.length) return;
+    currentImgIdx = (index + activeGallery.length) % activeGallery.length;
+    const item = activeGallery[currentImgIdx];
     lbImg.src = item.getAttribute('src') || '';
     lbImg.alt = item.getAttribute('alt') || '';
     lbCap.textContent = item.getAttribute('alt') || '';
-    const multi = triggers.length > 1;
+    const multi = activeGallery.length > 1;
     lbPrev.style.display = multi ? '' : 'none';
     lbNext.style.display = multi ? '' : 'none';
     lbCounter.style.display = multi ? '' : 'none';
-    lbCounter.textContent = multi ? `${currentImgIdx + 1} / ${triggers.length}` : '';
+    lbCounter.textContent = multi ? `${currentImgIdx + 1} / ${activeGallery.length}` : '';
   }
 
   function closeLightbox() {
@@ -517,9 +519,11 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.setAttribute('aria-hidden', 'true');
   }
 
-  triggers.forEach((img, idx) => {
+  triggers.forEach((img) => {
     img.addEventListener('click', () => {
-      renderLightbox(idx);
+      const group = img.getAttribute('data-gallery') || 'default';
+      activeGallery = triggers.filter((t) => (t.getAttribute('data-gallery') || 'default') === group);
+      renderLightbox(activeGallery.indexOf(img));
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
     });
@@ -815,8 +819,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (lightbox.classList.contains('open')) {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') renderLightbox(currentImgIdx - 1);
-      if (e.key === 'ArrowRight') renderLightbox(currentImgIdx + 1);
+      if (activeGallery.length > 1 && e.key === 'ArrowLeft') renderLightbox(currentImgIdx - 1);
+      if (activeGallery.length > 1 && e.key === 'ArrowRight') renderLightbox(currentImgIdx + 1);
     }
     if (e.key === 'Escape' && videoModal?.classList.contains('open')) {
       closeVideoModal();
