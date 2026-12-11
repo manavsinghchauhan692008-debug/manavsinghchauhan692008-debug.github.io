@@ -669,8 +669,8 @@ document.addEventListener('DOMContentLoaded', () => {
         body: 'Hi Manav,\n\nWe reviewed your Sem 1 portfolio (Apni Bus & ShopSathi) and would love to discuss an internship opportunity.'
       },
       tbi: {
-        subject: 'Amrita TBI / Pilot Discussion — Apni Bus & ShopSathi',
-        body: 'Hi Manav,\n\nReaching out regarding your Amrita TBI startup builds and pilot roadmap.'
+        subject: 'Project / Pilot Discussion — Apni Bus & ShopSathi',
+        body: 'Hi Manav,\n\nReaching out regarding your Apni Bus / ShopSathi projects and pilot plans.'
       },
       hackathon: {
         subject: 'Hackathon / Engineering Collaboration',
@@ -704,7 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cmdList = document.getElementById('cmdList');
 
   const COMMANDS = [
-    { label: 'Jump to Flagship Projects', hint: '#projects', run: () => location.assign('#projects') },
+    { label: 'Jump to Projects', hint: '#projects', run: () => location.assign('#projects') },
     {
       label: 'Try Apni Bus Anti-Fraud Ticket Sim',
       hint: 'Simulator',
@@ -715,16 +715,16 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       label: 'Try ShopSathi Live TOPSIS Lab',
-      hint: 'AI Engine',
+      hint: 'Algorithm Lab',
       run: () => {
         setProjectMode('shopsathi', 'demo');
         document.getElementById('shopsathiLab')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     },
-    { label: 'Jump to Sem 1 Tech Case', hint: '#tech-case', run: () => location.assign('#tech-case') },
+    { label: 'Jump to Skills', hint: '#tech-case', run: () => location.assign('#tech-case') },
     { label: 'Jump to Workshops & Certificates', hint: '#workshops', run: () => location.assign('#workshops') },
-    { label: 'Jump to Academics (21 Credits)', hint: '#academics', run: () => location.assign('#academics') },
-    { label: 'Jump to Event Club, Yoga & Social Service', hint: '#social-service', run: () => location.assign('#social-service') },
+    { label: 'Jump to Education', hint: '#academics', run: () => location.assign('#academics') },
+    { label: 'Jump to Campus Life & Community Service', hint: '#social-service', run: () => location.assign('#social-service') },
     { label: 'Watch 1-Min Seva Highlights Video', hint: 'Modal', run: () => document.getElementById('openVideoBtn')?.click() },
     { label: 'Toggle Dark / Light Theme', hint: 'Appearance', run: () => themeToggle?.click() },
     { label: 'Download 1-Page Formal Resume (PDF)', hint: 'PDF', run: () => window.open(document.getElementById('resumeDownloadBtn')?.getAttribute('href') || 'Manav-Singh-Chauhan-Resume.pdf', '_blank', 'noopener,noreferrer') },

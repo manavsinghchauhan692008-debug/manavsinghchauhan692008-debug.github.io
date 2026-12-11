@@ -1623,9 +1623,6 @@ section[id] {
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
-.social-grid-three {
-  grid-template-columns: repeat(3, 1fr);
-}
 .social-highlight {
   margin-bottom: 20px;
   border-left: 3px solid var(--emerald);
@@ -1646,9 +1643,6 @@ section[id] {
   gap: 10px;
 }
 @media (max-width: 900px) {
-  .social-grid-three {
-    grid-template-columns: 1fr;
-  }
   .social-highlight {
   margin-bottom: 20px;
   border-left: 3px solid var(--emerald);
