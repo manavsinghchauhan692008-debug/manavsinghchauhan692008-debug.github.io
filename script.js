@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lbFigure = document.createElement('figure');
   lbFigure.className = 'lightbox-figure';
   const lbImg = document.createElement('img');
+  lbImg.alt = '';
   const lbCap = document.createElement('figcaption');
   lbCap.className = 'lightbox-caption';
   const lbCounter = document.createElement('span');
