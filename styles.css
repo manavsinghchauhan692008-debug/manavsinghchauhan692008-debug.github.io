@@ -3,6 +3,35 @@
    Modern Dark/Light Engineering & Founder Design System
    ========================================================= */
 
+/* Fallback fonts sized like the web fonts, so text does not jump when they load */
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 100 500;
+  src: local('Arial');
+  size-adjust: 106.6%;
+  ascent-override: 90.9%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 102.7%;
+  ascent-override: 94.3%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 99.3%;
+  ascent-override: 99.1%;
+  descent-override: 29.4%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg: #020204;
   --bg-alt: #06070a;
@@ -13,6 +42,7 @@
   --text: #f4f4f5;
   --text-muted: #a1a1aa;
   --accent: #6366f1;
+  --accent-fill: #5b5eee;
   --accent-light: #818cf8;
   --emerald: #10b981;
   --amber: #f59e0b;
@@ -31,8 +61,9 @@
   --text: #18181b;
   --text-muted: #52525b;
   --accent: #4f46e5;
+  --accent-fill: #4f46e5;
   --accent-light: #4338ca;
-  --emerald: #059669;
+  --emerald: #047857;
   --amber: #d97706;
   --shadow: 0 14px 36px rgba(24, 24, 27, 0.07);
 }
@@ -65,7 +96,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -74,7 +105,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -119,7 +150,7 @@ code, .mono {
   z-index: 600;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -200,7 +231,7 @@ section[id] {
   border-radius: 10px;
   background: linear-gradient(135deg, var(--accent), var(--emerald));
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   font-weight: 700;
   display: grid;
   place-items: center;
@@ -327,7 +358,7 @@ section[id] {
   font-size: 0.82rem;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), #4f46e5);
+  background: linear-gradient(135deg, var(--accent-fill), #4f46e5);
   color: #fff;
   box-shadow: 0 8px 24px rgba(99, 102, 241, 0.32);
 }
@@ -498,7 +529,7 @@ section[id] {
 .stat-card:nth-child(3) { border-top-color: var(--amber); }
 .stat-num {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -563,7 +594,7 @@ section[id] {
   gap: 8px;
 }
 .founder-name-row strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   font-size: 1.05rem;
   color: var(--text);
 }
@@ -577,6 +608,11 @@ section[id] {
   gap: 10px;
   font-size: 0.74rem;
   color: var(--accent-light);
+}
+.founder-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .founder-links a:hover {
   text-decoration: underline;
@@ -740,6 +776,12 @@ section[id] {
 .rail-dot:hover::before {
   opacity: 1;
 }
+/* Larger click area around each small dot */
+.rail-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px -10px;
+}
 
 /* Badges */
 .project-badges {
@@ -807,7 +849,7 @@ section[id] {
   gap: 2px;
 }
 .kpi-cell strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   font-size: 1.25rem;
   color: var(--text);
 }
@@ -1559,14 +1601,14 @@ section[id] {
   color: var(--text);
 }
 .filter-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 .skill-card {
@@ -1691,7 +1733,7 @@ section[id] {
   color: var(--emerald);
   font-weight: 600;
 }
-.social-card p:last-child {
+.social-card p:not(.social-meta) {
   font-size: 0.9rem;
   color: var(--text-muted);
 }
@@ -2123,7 +2165,7 @@ section[id] {
   gap: 4px;
 }
 .cert-preview-mid strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
   font-size: 1.06rem;
   color: #f8fafc;
 }
@@ -2476,7 +2518,12 @@ section[id] {
 .copy-meta-row {
   padding: 8px 10px;
   margin: -4px -10px;
+  border: 0;
   border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -2730,7 +2777,7 @@ section[id] {
     border: 1px solid #cbd5e1;
   }
   .print-masthead .print-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
     font-weight: 700;
     line-height: 1.2;
     font-size: 1.65rem;
