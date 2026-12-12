@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       if (ticketHash) {
-        ticketHash.textContent = isDeadZone ? 'SQLite outbox #Q-03 (hash-chained)' : 'SHA-256 #9f4c…e12a';
+        ticketHash.textContent = isDeadZone ? 'Saved on phone, waiting to sync' : 'Saved at depot';
       }
     }
 
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const dot = el('span', 'store-dot');
           dot.style.backgroundColor = STORE_COLORS[item.store] || '#6366f1';
           store.append(el('span', 'rank-tag mono', idx === 0 ? '#1 Pick' : `#${idx + 1}`), dot, el('span', '', item.store));
-          top.append(store, el('span', 'topsis-score mono', `TOPSIS ${item.score.toFixed(2)}`));
+          top.append(store, el('span', 'topsis-score mono', `Score ${item.score.toFixed(2)}`));
 
           const meta = el('div', 'lab-item-meta mono');
           meta.append(

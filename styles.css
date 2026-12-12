@@ -472,7 +472,7 @@ section[id] {
 
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .stat-card {
@@ -2060,25 +2060,6 @@ section[id] {
   transform: translateY(-3px);
   border-color: var(--accent);
 }
-.workshop-wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 24px;
-  align-items: center;
-}
-.workshop-wide .cert-preview-card {
-  margin-bottom: 0;
-}
-.workshop-wide-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.workshop-wide-body p:last-of-type {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
 .ti-card {
   border-color: rgba(16, 185, 129, 0.35);
   background: linear-gradient(145deg, #071311, #05070a);
@@ -2086,10 +2067,6 @@ section[id] {
 .cpp-card {
   border-color: rgba(245, 158, 11, 0.32);
   background: linear-gradient(145deg, #120e07, #06070a);
-}
-.tbi-card {
-  border-color: rgba(129, 140, 248, 0.35);
-  background: linear-gradient(145deg, #0b0d18, #05060a);
 }
 .workshop-full-text {
   grid-column: 1 / -1;
@@ -2103,7 +2080,6 @@ section[id] {
   color: var(--text-muted);
 }
 @media (max-width: 820px) {
-  .workshop-wide,
   .workshop-full-text {
     grid-template-columns: 1fr;
   }
@@ -2638,9 +2614,6 @@ section[id] {
   }
   .mobile-menu-btn {
     display: grid;
-  }
-  .hero-stats {
-    grid-template-columns: repeat(2, 1fr);
   }
   .mini-projects-grid,
   .workshops-grid,
