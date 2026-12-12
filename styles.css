@@ -3014,3 +3014,30 @@ section[id] {
 .courses-grid {
   margin-bottom: 0;
 }
+
+/* Print: smaller type, and headings stay on the same page as their cards */
+@media print {
+  html {
+    font-size: 12px;
+  }
+  .hero::before {
+    display: none !important;
+  }
+  .section-header, h2, h3 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+  .availability-pill {
+    margin-left: 8px;
+  }
+  .featured-project {
+    break-inside: auto;
+  }
+  .card-photo.project-shot {
+    width: 60%;
+    break-inside: avoid;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
