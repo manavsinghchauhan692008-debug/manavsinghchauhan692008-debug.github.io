@@ -137,7 +137,7 @@ figcaption { margin-top: 8px; color: var(--quiet); font-size: 1rem; line-height:
 
 /* Ranking demo */
 .lab { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px 48px; margin-top: 24px; }
-.choice { display: flex; gap: 8px; margin-bottom: 18px; }
+.choice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .choice button { flex: 1 1 auto; min-height: 42px; padding: 4px 10px 2px; border: 1px solid #b4c0d2; border-radius: 6px; background: #fff; color: var(--ink); font-size: 1.0625rem; white-space: nowrap; }
 .choice button[aria-pressed="true"] { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue); font-weight: 500; }
 .slider { display: grid; grid-template-columns: 1fr auto; padding-block: 6px; }
@@ -173,7 +173,7 @@ th { color: var(--ink); font-weight: 600; }
 thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1rem; }
 .skills th:first-child { width: 27%; }
 .skills th:last-child, .skills td:last-child { width: 24%; padding-right: 0; }
-.schools { display: grid; grid-template-columns: 3fr 2fr; gap: 20px 40px; }
+.schools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
 .courses { margin-top: 40px; }
 .courses caption { padding-bottom: 14px; color: var(--ink); font-size: 1.3125rem; font-weight: 600; text-align: left; }
 .courses th[scope="row"] { font-weight: 400; }
