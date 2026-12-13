@@ -16,6 +16,6 @@ Plain HTML, CSS and JavaScript with no framework or build step, hosted on GitHub
 | File | What it does |
 |---|---|
 | `index.html` | All the page content |
-| `styles.css` | Layout, dark and light themes, mobile view |
-| `script.js` | Theme switch, skill search and filters, image viewer, and the two small demos on the page |
+| `styles.css` | Layout, colours, mobile view |
+| `script.js` | Menu, image and video viewer, and the two small demos on the page |
 | `media/` | Screenshots, certificates and the resume PDF |

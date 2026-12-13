@@ -1,11 +1,11 @@
 {
-  "name": "Manav Singh Chauhan — B.Tech CSE Portfolio",
+  "name": "Manav Singh Chauhan, B.Tech CSE student",
   "short_name": "Manav Portfolio",
-  "description": "Web & Civic-Tech Projects Portfolio of Manav Singh Chauhan (B.Tech CSE, Amrita Haridwar).",
+  "description": "Portfolio of Manav Singh Chauhan (B.Tech CSE, Amrita Haridwar).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020204",
-  "theme_color": "#020204",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "media/icon-192.png",
