@@ -7,7 +7,7 @@ My Semester 1 portfolio. I am a first-year B.Tech CSE student at Amrita Vishwa V
 
 ## Projects on the site
 - **Apni Bus Uttarakhand** — bus booking and ticketing prototype: [demo](https://manavsinghchauhan692008-debug.github.io/apni-bus-demo/) · [code](https://github.com/manavsinghchauhan692008-debug/apni-bus-demo)
-- **ShopSathi** — Hinglish shopping assistant (PWA)
+- **ShopSathi** — Hinglish shopping assistant (PWA). The app and its code are private right now; the site has screenshots and a small ranking demo.
 - Course projects in MATLAB/Simulink, ESP32, Arduino, Python and digital logic: [code for four of them](https://github.com/manavsinghchauhan692008-debug/course-projects)
 
 ## How it is made
