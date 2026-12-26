@@ -85,14 +85,8 @@ viewer.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') showPicture(at + 1);
 });
 
-// Video
-const videoViewer = $('videoViewer');
-const video = $('highlightsVideo');
-$('openVideoBtn').addEventListener('click', () => { videoViewer.showModal(); video.play().catch(() => {}); });
-videoViewer.addEventListener('close', () => video.pause());
-
-// Clicking outside the picture or video closes it
-[viewer, videoViewer].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+// Clicking outside the picture closes it
+viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 
 // Apni Bus: the ticket stays on the phone where there is no signal (sample data)
 const NO_SIGNAL_KM = [12, 16];

@@ -17,5 +17,5 @@ Plain HTML, CSS and JavaScript with no framework or build step, hosted on GitHub
 |---|---|
 | `index.html` | All the page content |
 | `styles.css` | Layout, colours, mobile view |
-| `script.js` | Menu, image and video viewer, and the two small demos on the page |
+| `script.js` | Menu, image viewer, and the two small demos on the page |
 | `media/` | Screenshots, certificates and the resume PDF |
