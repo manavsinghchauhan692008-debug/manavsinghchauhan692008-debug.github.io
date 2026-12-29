@@ -135,7 +135,7 @@
     <section class="section wrap" id="projects">
       <h2>Projects</h2>
 
-      <article class="project" aria-labelledby="apniTitle">
+      <article class="project" id="apni-bus" aria-labelledby="apniTitle">
         <header class="project-head">
           <div>
             <h3 id="apniTitle">Apni Bus Uttarakhand</h3>
@@ -160,10 +160,17 @@
           <div><dt>Status</dt><dd>A solo prototype on sample data, Nov 2026. I also proposed an 8-week, 5-bus pilot for Uttarakhand Transport Corporation and submitted it to the Amrita Student Accelerator Program (ASAP).</dd></div>
         </dl>
 
+        <div class="story">
+          <h4>A bug I fixed</h4>
+          <p>Apni Bus went blank without internet. My two apps shared one site address, and opening one deleted the files the other had saved for offline use. Now Apni Bus only clears its own old files. I found and fixed this with the help of an AI tool.</p>
+          <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/apni-bus-demo/commit/8e18965" target="_blank" rel="noopener noreferrer">See the fix on GitHub</a></p>
+        </div>
+
         <section class="demo" id="apniBusSim" aria-labelledby="apniDemoTitle">
           <div class="demo-head">
             <h4 id="apniDemoTitle">Try it: a ticket with no network</h4>
             <p>Choose a stop. Around Motichur forest there is no signal, so the ticket stays on the phone until the network comes back.</p>
+            <button type="button" class="btn" id="runTripBtn">Run the full trip</button>
           </div>
           <div class="route" id="route" data-at="0">
             <div class="route-line" aria-hidden="true"><span class="route-gap"></span><span class="route-bus" id="routeBus"></span></div>
@@ -187,7 +194,7 @@
         </section>
       </article>
 
-      <article class="project" aria-labelledby="shopTitle">
+      <article class="project" id="shopsathi" aria-labelledby="shopTitle">
         <header class="project-head">
           <div>
             <h3 id="shopTitle">ShopSathi</h3>
@@ -226,7 +233,10 @@
                   <label class="slider" for="wDeal"><span>Real discount</span><output id="wDealVal" for="wDeal">20%</output><input type="range" id="wDeal" min="10" max="80" value="20" /></label>
               <button type="button" class="text-btn" id="resetWeightsBtn">Reset sliders</button>
             </div>
-            <ol class="lab-results" id="labResults"></ol>
+            <div>
+              <ol class="lab-results" id="labResults"></ol>
+              <p class="lab-why" id="labWhy"></p>
+            </div>
           </div>
           <p class="visually-hidden" id="labStatus" role="status"></p>
           <p class="note">Sample listings. Discounts are checked against the usual price over the last 60 days, not against the MRP.</p>
@@ -237,7 +247,7 @@
         <h3 id="courseTitle">Course projects</h3>
         <p class="sub">Semester 1 work, each done individually.</p>
         <ul class="works">
-          <li class="work">
+          <li id="work-ble" class="work">
             <div class="work-pic"><button type="button" class="pic" data-gallery="course"><img src="media/cap-ble-wokwi.png" alt="Wokwi simulation of the ESP32 with MPU6050 motion sensor, OLED display and four BLE beacon LEDs" width="1200" height="1254" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>BLE indoor navigation</h4>
@@ -246,7 +256,7 @@
             </div>
             <p class="work-meta"><span>23CSE102 course project</span> <span>Oct to Nov 2026</span></p>
           </li>
-          <li class="work">
+          <li id="work-lamp" class="work">
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="lamp"><img src="media/cap-night-lamp-hysteresis.png" alt="MATLAB plot of the night lamp current: with the 220 kΩ feedback resistor it turns on below 23.0 lux and off above 32.1 lux" width="1189" height="966" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Automatic night lamp</h4>
@@ -255,7 +265,7 @@
             </div>
             <p class="work-meta"><span>23EEE104 course project</span> <span>Dec 2026</span></p>
           </li>
-          <li class="work">
+          <li id="work-data" class="work">
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="course"><img src="media/cap-continuity-arduino.png" alt="Tinkercad Circuits wiring of the Arduino Uno and temperature sensor prototype" width="1200" height="796" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Cleaning sensor data</h4>
@@ -264,7 +274,7 @@
             </div>
             <p class="work-meta"><span>23MAT107 course project</span> <span>Sep to Dec 2026</span></p>
           </li>
-          <li class="work">
+          <li id="work-calculus" class="work">
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="course"><img src="media/cap-calculus-surface.png" alt="MATLAB 3D plot of a bowl-shaped surface with its lowest point marked at (-0.6522, -0.0870, 48.6522)" width="1390" height="964" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Calculus in MATLAB</h4>
@@ -273,21 +283,17 @@
             </div>
             <p class="work-meta"><span>23MAT107 course project</span> <span>Sep to Dec 2026</span></p>
           </li>
-          <li class="work work-plain">
-            
+          <li id="work-sms" class="work work-plain">
             <div class="work-text">
               <h4>Spam SMS detector</h4>
               <p>A Python program that checks SMS text against regex patterns, adds up a spam score and labels the message. Measured with precision and recall.</p>
-              
             </div>
             <p class="work-meta"><span>23CSE101 mini-project</span> <span>Sep to Dec 2026</span></p>
           </li>
-          <li class="work work-plain">
-            
+          <li id="work-logic" class="work work-plain">
             <div class="work-text">
               <h4>Digital logic and Python lab</h4>
               <p>Python scripts for truth tables, De Morgan's laws and Breadth-First Search, pseudocode tracing, and logic gate circuits with 7400 to 7432 ICs, simulated in Proteus.</p>
-              
             </div>
             <p class="work-meta"><span>23CSE101 lab work</span> <span>Sep to Dec 2026</span></p>
           </li>
@@ -301,14 +307,14 @@
         <table class="skills">
           <thead><tr><th scope="col">Skill</th><th scope="col">What I can do</th><th scope="col">Where I used it</th></tr></thead>
           <tbody>
-            <tr><th scope="row">C, C++ and Python</th><td>C and C++ certification with Grade A+, and Python scripts for truth tables, BFS and spam SMS detection.</td><td>ESTC Haridwar, 23CSE101</td></tr>
-            <tr><th scope="row">Web development</th><td>Responsive HTML, CSS and JavaScript, SVG charts, and web apps that install and work offline (PWA).</td><td>ShopSathi, Apni Bus</td></tr>
-            <tr><th scope="row">Ranking and search</th><td>TOPSIS for ranking products, typo-tolerant search, a trust score that considers the number of reviews, and a cart that fits a budget.</td><td>ShopSathi</td></tr>
-            <tr><th scope="row">Git and deployment</th><td>Version control with Git and GitHub, and deploying on GitHub Pages and Netlify.</td><td>Future Stack workshop, both web apps</td></tr>
-            <tr><th scope="row">AI-assisted development</th><td>Using AI coding tools, including Antigravity IDE, to build and test faster, and an introduction to adding AI agents to web apps.</td><td>Future Stack workshop</td></tr>
-            <tr><th scope="row">Embedded systems basics</th><td>TI-MSPM0 in Code Composer Studio: GPIO, timers, interrupts and ADC. ESP32 and Arduino projects simulated in Wokwi, Proteus and Tinkercad.</td><td>TI training, 23CSE102</td></tr>
-            <tr><th scope="row">Calculus, MATLAB and Simulink</th><td>MATLAB scripts and plots, basic Simulink block diagrams, and writing technical reports.</td><td>23MAT107, 23EEE104</td></tr>
-            <tr><th scope="row">Computational problem solving</th><td>Boolean algebra, De Morgan's laws, NAND and NOR gates, logic gate ICs, BFS, and tracing and debugging pseudocode.</td><td>23CSE101 labs</td></tr>
+            <tr><th scope="row">C, C++ and Python</th><td>C and C++ certification with Grade A+, and Python scripts for truth tables, BFS and spam SMS detection.</td><td><a href="#cert-cpp">C and C++ certificate</a>, <a href="#work-sms">spam SMS detector</a></td></tr>
+            <tr><th scope="row">Web development</th><td>Responsive HTML, CSS and JavaScript, SVG charts, and web apps that install and work offline (PWA).</td><td><a href="#shopsathi">ShopSathi</a>, <a href="#apni-bus">Apni Bus</a></td></tr>
+            <tr><th scope="row">Ranking and search</th><td>TOPSIS for ranking products, typo-tolerant search, a trust score that considers the number of reviews, and a cart that fits a budget.</td><td><a href="#shopsathi">ShopSathi</a></td></tr>
+            <tr><th scope="row">Git and deployment</th><td>Version control with Git and GitHub, and deploying on GitHub Pages and Netlify.</td><td><a href="#cert-stack">Future Stack workshop</a>, <a href="#apni-bus">Apni Bus</a>, <a href="#shopsathi">ShopSathi</a></td></tr>
+            <tr><th scope="row">AI-assisted development</th><td>Using AI coding tools, including Antigravity IDE, to build and test faster, and an introduction to adding AI agents to web apps.</td><td><a href="#cert-stack">Future Stack workshop</a></td></tr>
+            <tr><th scope="row">Embedded systems basics</th><td>TI-MSPM0 in Code Composer Studio: GPIO, timers, interrupts and ADC. ESP32 and Arduino projects simulated in Wokwi, Proteus and Tinkercad.</td><td><a href="#cert-ti">TI training</a>, <a href="#work-ble">BLE navigation</a></td></tr>
+            <tr><th scope="row">Calculus, MATLAB and Simulink</th><td>MATLAB scripts and plots, basic Simulink block diagrams, and writing technical reports.</td><td><a href="#work-calculus">Calculus</a>, <a href="#work-data">data cleaning</a>, <a href="#work-lamp">night lamp</a></td></tr>
+            <tr><th scope="row">Computational problem solving</th><td>Boolean algebra, De Morgan's laws, NAND and NOR gates, logic gate ICs, BFS, and tracing and debugging pseudocode.</td><td><a href="#work-logic">Digital logic lab</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -317,20 +323,20 @@
     <section class="section wrap" id="workshops">
       <h2>Certificates</h2>
       <div class="certs">
-        <article class="cert">
+        <article id="cert-cpp" class="cert">
           <button type="button" class="pic" data-gallery="cert"><img src="media/cert-cpp-estc.jpg" alt="C and C++ programming certificate with Grade A+ from MSME ESTC Haridwar, April to July 2026" width="1400" height="1050" loading="lazy" /></button>
           <h3>C and C++ programming, Grade A+</h3>
           <p class="sub">ESTC Haridwar, Ministry of MSME, Govt. of India (MTP Authorised Centre). Apr to Jul 2026.</p>
           <p>A 3-month course, finished before starting B.Tech.</p>
         </article>
-        <article class="cert">
+        <article id="cert-ti" class="cert">
           <button type="button" class="pic" data-gallery="cert"><img src="media/cert-ti-edgate.jpg" alt="Embedded systems certificate from EdGate Technologies and Texas Instruments, 16 to 20 November 2026" width="1400" height="990" loading="lazy" /></button>
           <h3>Embedded systems using TI Innovation Tools</h3>
           <p class="sub">EdGate Technologies and Texas Instruments, at Amrita Haridwar. 16 to 20 Nov 2026.</p>
           <p>Five days of hands-on training on the TI-MSPM0 microcontroller: GPIO, timers, interrupts, ADC, and UART, SPI and I²C.</p>
           <p class="links"><a href="media/ti-embedded-certificate.pdf" aria-label="Embedded systems certificate (PDF)" target="_blank" rel="noopener noreferrer">Certificate (PDF)</a></p>
         </article>
-        <article class="cert">
+        <article id="cert-stack" class="cert">
           <button type="button" class="pic" data-gallery="cert"><img src="media/cert-future-stack.jpg" alt="Future Stack certificate from QuickRoll and Amrita Haridwar, 14 to 16 November 2026" width="1400" height="990" loading="lazy" /></button>
           <h3>Future Stack: AI, Vibe Code and Cloud</h3>
           <p class="sub">QuickRoll and Amrita School of Computing, Haridwar. 14 to 16 Nov 2026.</p>
@@ -349,8 +355,10 @@
           <div><h3>Delhi Public School, Haridwar</h3><p>Class XII, Non-Medical, 2026<br />Marks: 75.4%</p></div>
           <div><h3>Delhi Public School, Kathua</h3><p>Class X, 2023-24<br />Marks: 96.4%</p></div>
         </div>
+        <details class="course-list">
+        <summary>Semester 1 courses: 8 courses, 21 credits</summary>
         <table class="courses">
-          <caption>Semester 1 courses</caption>
+          <caption class="visually-hidden">Semester 1 courses</caption>
           <thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Credits</th></tr></thead>
           <tbody>
               <tr><td>23CSE101</td><th scope="row">Computational Problem Solving</th><td>4</td></tr>
@@ -364,6 +372,7 @@
           </tbody>
           <tfoot><tr><td></td><th scope="row">Total, 8 courses</th><td>21</td></tr></tfoot>
         </table>
+        </details>
       </div>
     </section>
 

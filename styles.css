@@ -98,9 +98,13 @@ figcaption { margin-top: 8px; color: var(--quiet); font-size: 1rem; line-height:
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; margin-top: 32px; }
 .facts dt { margin-bottom: 4px; font-weight: 600; }
 
+.story { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.story p { max-width: 46em; margin-top: 6px; }
+
 /* Small working demos */
 .demo { margin-top: 40px; padding: 32px; border-radius: 6px; background: var(--wash); }
 .demo-head p { max-width: 44em; margin-top: 4px; }
+.demo-head .btn { margin-top: 18px; }
 .note { margin-top: 20px; color: var(--quiet); font-size: 1rem; }
 
 /* Stops sit at their real distance along the 24 km route */
@@ -152,19 +156,23 @@ figcaption { margin-top: 8px; color: var(--quiet); font-size: 1rem; line-height:
 .result-bar { --score: 0; grid-column: 1 / -1; height: 6px; margin-block: 4px 6px; background: linear-gradient(90deg, var(--blue), var(--blue)) 0 0 / calc(var(--score) * 100%) 100% no-repeat, #dbe3f0; }
 .result-rating { grid-column: 1; }
 .result-check { grid-column: 2 / -1; text-align: right; }
+.lab-why { margin-top: 10px; padding-top: 16px; border-top: 2px solid var(--ink); color: var(--ink); }
 .result-check.bad { color: var(--amber); font-weight: 500; }
 
 /* Course projects */
 .course-work { margin-top: 88px; }
 .course-work > h3 { font-size: 1.75rem; }
-.works { margin-top: 20px; }
-.work { display: grid; grid-template-columns: 200px minmax(0, 1fr) 190px; gap: 12px 36px; align-items: start; padding-block: 26px; border-top: 1px solid var(--line); }
-.work-plain .work-text { grid-column: 2; }
-.work-pic .pic img { height: 140px; object-fit: cover; }
-.work-pic .pic-whole img { padding: 6px; object-fit: contain; }
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 40px; margin-top: 28px; }
+.work { display: flex; flex-direction: column; gap: 10px; }
+.work-plain { padding-top: 24px; border-top: 1px solid var(--line); }
+.work-pic { margin-bottom: 8px; }
+.work-pic .pic img { height: 320px; object-fit: cover; object-position: 50% 42%; }
+.work-pic .pic-whole img { padding: 12px; object-fit: contain; }
+.work .links { margin-top: 8px; }
 .work-text p { max-width: 40em; margin-top: 6px; }
 .work-meta { color: var(--quiet); font-size: 1rem; line-height: 1.5; }
-.work-meta span { display: block; }
+.work-meta span { display: inline; }
+.work-meta span:first-child::after { content: ","; }
 
 /* Tables */
 table { width: 100%; border-collapse: collapse; text-align: left; }
@@ -174,8 +182,10 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
 .skills th:first-child { width: 27%; }
 .skills th:last-child, .skills td:last-child { width: 24%; padding-right: 0; }
 .schools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 32px; }
-.courses { margin-top: 40px; }
-.courses caption { padding-bottom: 14px; color: var(--ink); font-size: 1.3125rem; font-weight: 600; text-align: left; }
+.course-list { margin-top: 36px; border-block: 1px solid var(--line); }
+.course-list summary { padding: 16px 0 14px; color: var(--ink); font-weight: 600; cursor: pointer; }
+.course-list summary:hover { color: var(--blue); }
+.courses { margin-top: 12px; }
 .courses th[scope="row"] { font-weight: 400; }
 .courses td:first-child, .courses th:first-child { width: 8.5em; }
 .courses td:last-child, .courses th:last-child { width: 5em; padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
@@ -230,10 +240,8 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .certs { grid-template-columns: repeat(2, 1fr); }
   .lab { grid-template-columns: 1fr; }
   .stop { width: 84px; margin-left: -42px; font-size: 1rem; }
-  .work { grid-template-columns: 160px minmax(0, 1fr); gap: 8px 24px; }
-  .work-meta { grid-column: 2; }
-  .work-meta span { display: inline; }
-  .work-meta span:first-child::after { content: ","; }
+  .works { gap: 44px 28px; }
+  .work-pic .pic img { height: 240px; }
 }
 
 @media (max-width: 720px) {
@@ -266,9 +274,8 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .ticket-state { min-height: 5.6em; padding-inline: 16px; }
   .result { grid-template-columns: 1fr auto auto; }
   .result-rating, .result-check { grid-column: 1 / -1; text-align: left; }
-  .work { grid-template-columns: 1fr; }
-  .work-text, .work-plain .work-text, .work-meta { grid-column: 1; }
-  .work-pic .pic img { height: 180px; }
+  .works { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .work-pic .pic img { height: 230px; }
   .certs { grid-template-columns: 1fr; }
   .schools { grid-template-columns: 1fr; }
   .skills thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -105,7 +105,27 @@ function goToStop(btn) {
   $('ticketState').textContent = `Bus at ${btn.dataset.stop}. ${text}`;
   wasOffline = offline;
 }
-stopBtns.forEach((btn) => btn.addEventListener('click', () => goToStop(btn)));
+
+// "Run the full trip" moves the bus from stop to stop; choosing a stop ends it
+const STOP_MS = 2200;
+const runBtn = $('runTripBtn');
+let tripTimer = null;
+function endTrip() {
+  clearTimeout(tripTimer);
+  tripTimer = null;
+  runBtn.textContent = 'Run the full trip';
+}
+function runFrom(i) {
+  goToStop(stopBtns[i]);
+  if (i === stopBtns.length - 1) endTrip();
+  else tripTimer = setTimeout(() => runFrom(i + 1), STOP_MS);
+}
+runBtn.addEventListener('click', () => {
+  if (tripTimer) { endTrip(); return; }
+  runBtn.textContent = 'Stop the trip';
+  runFrom(0);
+});
+stopBtns.forEach((btn) => btn.addEventListener('click', () => { endTrip(); goToStop(btn); }));
 
 // ShopSathi: ranking three sample listings with TOPSIS
 // Made-up listings, not real prices from any store.
@@ -166,9 +186,24 @@ function rank(items, weights) {
     .map((item, i) => {
       const toBest = gap(scaled[i], best);
       const toWorst = gap(scaled[i], worst);
-      return { ...item, score: toBest + toWorst === 0 ? 0.5 : toWorst / (toBest + toWorst) };
+      return { ...item, scaled: scaled[i], score: toBest + toWorst === 0 ? 0.5 : toWorst / (toBest + toWorst) };
     })
     .sort((a, b) => b.score - a.score);
+}
+
+// Say what the first store does best compared with the second, after the weights
+function explain(first, second) {
+  const lead = [
+    second.scaled[0] - first.scaled[0],
+    first.scaled[1] - second.scaled[1],
+    first.scaled[2] - second.scaled[2]
+  ];
+  const reasons = [
+    `a lower price, ${rupee(second.price - first.price)} less`,
+    `ratings you can trust more, ${first.rating} stars from ${first.reviews.toLocaleString('en-IN')} reviews`,
+    `a bigger real discount, ${rupee(first.usual - first.price)} below its usual price`
+  ];
+  return `Why ${first.store} is first: its biggest advantage over ${second.store} is ${reasons[lead.indexOf(Math.max(...lead))]}.`;
 }
 
 const sliders = Object.keys(START).map($);
@@ -206,6 +241,7 @@ function drawLab(announce) {
     );
     return li;
   }));
+  $('labWhy').textContent = explain(ranked[0], ranked[1]);
   const message = `Best buy: ${ranked[0].store}`;
   if (announce && $('labStatus').textContent !== message) $('labStatus').textContent = message;
 }
