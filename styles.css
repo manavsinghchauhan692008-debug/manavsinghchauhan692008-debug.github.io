@@ -283,6 +283,7 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .skills tr { padding-block: 14px 12px; border-bottom: 1px solid var(--line); }
   .skills th[scope="row"], .skills td { width: auto; padding: 0; border: 0; }
   .skills td:last-child { width: auto; margin-top: 4px; color: var(--quiet); font-size: 1rem; }
+  .skills td a { display: inline-block; padding-block: 5px; }
   .courses td:first-child, .courses th:first-child { width: 5.6em; padding-right: 10px; }
   .courses th[scope="row"], .courses thead th:nth-child(2) { padding-right: 10px; }
   .courses td:last-child, .courses th:last-child { width: 3.4em; }
