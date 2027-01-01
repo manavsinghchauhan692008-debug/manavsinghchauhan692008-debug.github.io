@@ -70,9 +70,6 @@ button { cursor: pointer; }
 h1 { max-width: 13em; font-size: clamp(2.5rem, 5.4vw, 4.25rem); font-weight: 600; font-stretch: 92%; line-height: 1.04; letter-spacing: -0.022em; text-wrap: balance; }
 .lead { max-width: 35em; margin: 24px 0 30px; font-size: 1.25rem; line-height: 1.55; }
 .portrait { width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: 50% 20%; border-radius: 6px; }
-.now { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
-.now dt { font-weight: 600; }
-.now dd { max-width: 15em; line-height: 1.45; }
 
 /* Sections */
 .section { padding-block: 80px; border-top: 1px solid var(--line); }
@@ -98,8 +95,16 @@ figcaption { margin-top: 8px; color: var(--quiet); font-size: 1rem; line-height:
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; margin-top: 32px; }
 .facts dt { margin-bottom: 4px; font-weight: 600; }
 
-.story { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
-.story p { max-width: 46em; margin-top: 6px; }
+/* Extra parts that open with a click */
+.more { border-top: 1px solid var(--line); }
+.facts + .more { margin-top: 32px; }
+.more:last-child { border-bottom: 1px solid var(--line); }
+.more summary { padding: 14px 0 12px; color: var(--ink); cursor: pointer; }
+.more summary h4 { display: inline; font-size: 1.1875rem; }
+.more summary:hover, .more summary:hover h4 { color: var(--blue); }
+.more > p { max-width: 46em; margin-bottom: 10px; }
+.more .demo { margin-top: 8px; margin-bottom: 20px; }
+.more .demo-head p { margin-top: 0; }
 
 /* Small working demos */
 .demo { margin-top: 40px; padding: 32px; border-radius: 6px; background: var(--wash); }
@@ -234,7 +239,6 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .site-nav.open { display: flex; }
   .site-nav a { padding: 12px 12px 10px; }
   .hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; padding-block: 48px 56px; }
-  .now { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: 1fr; gap: 24px; }
   .facts { grid-template-columns: 1fr; gap: 18px; }
   .certs { grid-template-columns: repeat(2, 1fr); }
@@ -250,7 +254,6 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 32px 48px; }
   .portrait { order: -1; width: 132px; }
   .lead { margin-block: 18px 24px; font-size: 1.1875rem; }
-  .now { gap: 18px 20px; }
   .screens { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
   .screens .wide { grid-column: 1 / -1; }
   .screens-two { grid-template-columns: 1fr; }
@@ -275,7 +278,7 @@ thead th { padding-top: 0; color: var(--quiet); font-weight: 400; font-size: 1re
   .result { grid-template-columns: 1fr auto auto; }
   .result-rating, .result-check { grid-column: 1 / -1; text-align: left; }
   .works { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .work-pic .pic img { height: 230px; }
+  .work-pic .pic img { height: 190px; }
   .certs { grid-template-columns: 1fr; }
   .schools { grid-template-columns: 1fr; }
   .skills thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

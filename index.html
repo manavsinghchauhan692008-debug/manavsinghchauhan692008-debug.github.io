@@ -116,7 +116,7 @@
     <section class="hero wrap" id="top" aria-label="Introduction">
       <div class="hero-text">
         <h1>I build web apps for bus travel and online shopping.</h1>
-        <p class="lead">I'm Manav Singh Chauhan, a first-year B.Tech Computer Science and Engineering student at Amrita Vishwa Vidyapeetham, Haridwar. In Semester 1, I built two working web prototypes, Apni Bus Uttarakhand and ShopSathi, along with course projects in hardware, MATLAB and Python.</p>
+        <p class="lead">I'm Manav Singh Chauhan, a first-year B.Tech CSE student at Amrita Vishwa Vidyapeetham, Haridwar. I'm looking for summer internships and hackathon teams.</p>
         <p class="actions">
           <a href="#projects" class="btn btn-main">See projects</a>
           <a href="media/Manav-Singh-Chauhan-Resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
@@ -124,12 +124,6 @@
         </p>
       </div>
       <img class="portrait" src="media/profile-formal.jpg" alt="Portrait of Manav Singh Chauhan in a dark suit" width="640" height="780" fetchpriority="high" />
-      <dl class="now">
-        <div><dt>Studying</dt><dd>B.Tech CSE at Amrita Haridwar, 2026 to 2030</dd></div>
-        <div><dt>Building</dt><dd>Apni Bus Uttarakhand and ShopSathi</dd></div>
-        <div><dt>Learning</dt><dd>OOP, discrete math and linear algebra</dd></div>
-        <div><dt>Looking for</dt><dd>Summer internships and hackathon teams</dd></div>
-      </dl>
     </section>
 
     <section class="section wrap" id="projects">
@@ -155,21 +149,22 @@
         </div>
 
         <dl class="facts">
-          <div><dt>Problem</dt><dd>On hill routes, passengers can't see where the bus is, ticketing is hard without network, and daily cash and UPI totals are hard to match.</dd></div>
-          <div><dt>What I built</dt><dd>Four connected screens: a WhatsApp-style booking chat, a driver screen, a conductor ticket screen, and a depot dashboard with an OpenStreetMap map. Tickets made without network wait in a queue and sync later. Made with HTML, CSS and JavaScript.</dd></div>
-          <div><dt>Status</dt><dd>A solo prototype on sample data, Nov 2026. I also proposed an 8-week, 5-bus pilot for Uttarakhand Transport Corporation and submitted it to the Amrita Student Accelerator Program (ASAP).</dd></div>
+          <div><dt>Problem</dt><dd>Passengers can't see where the bus is, tickets are hard to give without network, and daily cash and UPI totals are hard to match.</dd></div>
+          <div><dt>What I built</dt><dd>Four connected screens for the passenger, driver, conductor and depot. Tickets made without network are saved and sent later.</dd></div>
+          <div><dt>Status</dt><dd>A solo prototype on sample data, Nov 2026. I also submitted a plan for an 8-week, 5-bus pilot to the Amrita Student Accelerator Program (ASAP).</dd></div>
         </dl>
 
-        <div class="story">
-          <h4>A bug I fixed</h4>
-          <p>Apni Bus went blank without internet. My two apps shared one site address, and opening one deleted the files the other had saved for offline use. Now Apni Bus only clears its own old files. I found and fixed this with the help of an AI tool.</p>
+        <details class="more">
+          <summary><h4>A bug I fixed</h4></summary>
+          <p>Apni Bus went blank without internet, because my other app was deleting its saved files. Now each app only clears its own files. I found and fixed this with the help of an AI tool.</p>
           <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/apni-bus-demo/commit/8e18965" target="_blank" rel="noopener noreferrer">See the fix on GitHub</a></p>
-        </div>
+        </details>
 
+        <details class="more">
+          <summary><h4 id="apniDemoTitle">Try it: a ticket with no network</h4></summary>
         <section class="demo" id="apniBusSim" aria-labelledby="apniDemoTitle">
           <div class="demo-head">
-            <h4 id="apniDemoTitle">Try it: a ticket with no network</h4>
-            <p>Choose a stop. Around Motichur forest there is no signal, so the ticket stays on the phone until the network comes back.</p>
+            <p>Choose a stop. Near Motichur forest there is no signal, so the ticket waits on the phone.</p>
             <button type="button" class="btn" id="runTripBtn">Run the full trip</button>
           </div>
           <div class="route" id="route" data-at="0">
@@ -192,6 +187,7 @@
           </div>
           <p class="note">Simplified version with sample data.</p>
         </section>
+        </details>
       </article>
 
       <article class="project" id="shopsathi" aria-labelledby="shopTitle">
@@ -211,15 +207,15 @@
         </div>
 
         <dl class="facts">
-          <div><dt>Problem</dt><dd>The same product has different prices on different stores, and inflated MRPs and sponsored listings make it hard to spot a good deal.</dd></div>
-          <div><dt>What I built</dt><dd>A web app with a Hinglish chat that handles typos, ranks products with TOPSIS, checks discounts against 60 days of price history, and fits a cart into a budget. Made with plain JavaScript; it also works offline.</dd></div>
-          <div><dt>Status</dt><dd>A solo prototype, version 2.6, Dec 2026. It uses a sample catalog of 37 products in 9 categories, modeled on listings from 6 online stores. The full app and its code are private right now.</dd></div>
+          <div><dt>Problem</dt><dd>The same product costs different amounts on different stores, and some discounts are fake.</dd></div>
+          <div><dt>What I built</dt><dd>A web app with a Hinglish chat. It ranks products with TOPSIS, checks discounts against 60 days of prices, and fits a cart into a budget.</dd></div>
+          <div><dt>Status</dt><dd>A solo prototype, version 2.6, Dec 2026, with 37 sample products. The full app and its code are private right now.</dd></div>
         </dl>
 
         <section class="demo" id="shopsathiLab" aria-labelledby="shopDemoTitle">
           <div class="demo-head">
             <h4 id="shopDemoTitle">Try it: which store is the better buy?</h4>
-            <p>Move a slider to set what matters most to you. TOPSIS ranks the three stores again.</p>
+            <p>Move a slider to set what matters most to you. The stores are ranked again.</p>
           </div>
           <div class="lab">
             <div class="lab-controls">
@@ -239,7 +235,7 @@
             </div>
           </div>
           <p class="visually-hidden" id="labStatus" role="status"></p>
-          <p class="note">Sample listings. Discounts are checked against the usual price over the last 60 days, not against the MRP.</p>
+          <p class="note">Sample listings, ranked with TOPSIS.</p>
         </section>
       </article>
 
@@ -251,7 +247,7 @@
             <div class="work-pic"><button type="button" class="pic" data-gallery="course"><img src="media/cap-ble-wokwi.png" alt="Wokwi simulation of the ESP32 with MPU6050 motion sensor, OLED display and four BLE beacon LEDs" width="1200" height="1254" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>BLE indoor navigation</h4>
-              <p>An ESP32 estimates its position indoors from the signal strength of 4 Bluetooth beacons, with an MPU6050 motion sensor. Simulated in Wokwi, with a Proteus schematic, a Python prototype and an HTML dashboard.</p>
+              <p>An ESP32 estimates its position in a room from the signal strength of 4 Bluetooth beacons. Simulated in Wokwi and Proteus.</p>
               <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/course-projects/tree/main/ble-navigation" target="_blank" rel="noopener noreferrer" aria-label="BLE indoor navigation code on GitHub">Code on GitHub</a></p>
             </div>
             <p class="work-meta"><span>23CSE102 course project</span> <span>Oct to Nov 2026</span></p>
@@ -260,7 +256,7 @@
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="lamp"><img src="media/cap-night-lamp-hysteresis.png" alt="MATLAB plot of the night lamp current: with the 220 kΩ feedback resistor it turns on below 23.0 lux and off above 32.1 lux" width="1189" height="966" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Automatic night lamp</h4>
-              <p>A MATLAB and Simulink model of a lamp circuit. A light sensor (LDR) and BC547/BC557 transistors turn the LEDs on below 23 lux. A 220 kΩ feedback resistor adds hysteresis, which stops flickering near that level.</p>
+              <p>A MATLAB and Simulink model of a lamp that turns on when it gets dark, below 23 lux, without flickering near that level.</p>
               <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/course-projects/tree/main/night-lamp" target="_blank" rel="noopener noreferrer" aria-label="Night lamp code on GitHub">Code on GitHub</a><a href="media/night-lamp-circuit.png" data-gallery="lamp" data-caption="Night lamp circuit: 9 V supply, LDR, BC547 and BC557 transistors and four LEDs. The optional 220 kΩ feedback resistor (Rf) is dashed." target="_blank" rel="noopener noreferrer">Circuit diagram</a><a href="media/night-lamp-simulink.png" data-gallery="lamp" data-caption="Simulink output without Rf: light level, transistor base voltage and lamp current over a 100-second darkening and brightening cycle." target="_blank" rel="noopener noreferrer">Simulink output</a></p>
             </div>
             <p class="work-meta"><span>23EEE104 course project</span> <span>Dec 2026</span></p>
@@ -269,7 +265,7 @@
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="course"><img src="media/cap-continuity-arduino.png" alt="Tinkercad Circuits wiring of the Arduino Uno and temperature sensor prototype" width="1200" height="796" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Cleaning sensor data</h4>
-              <p>A MATLAB tool that finds sudden spikes in sensor readings using a threshold and fills them in by linear interpolation. It comes with a Tinkercad simulation of an Arduino Uno and a temperature sensor.</p>
+              <p>A MATLAB tool that finds sudden wrong readings and repairs them, with an Arduino simulation in Tinkercad.</p>
               <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/course-projects/tree/main/data-cleaning" target="_blank" rel="noopener noreferrer" aria-label="Data cleaning code on GitHub">Code on GitHub</a></p>
             </div>
             <p class="work-meta"><span>23MAT107 course project</span> <span>Sep to Dec 2026</span></p>
@@ -278,7 +274,7 @@
             <div class="work-pic"><button type="button" class="pic pic-whole" data-gallery="course"><img src="media/cap-calculus-surface.png" alt="MATLAB 3D plot of a bowl-shaped surface with its lowest point marked at (-0.6522, -0.0870, 48.6522)" width="1390" height="964" loading="lazy" /></button></div>
             <div class="work-text">
               <h4>Calculus in MATLAB</h4>
-              <p>A MATLAB script that finds the high and low points of a curve, the area under it and the lowest point of a surface. It also checks Green's Theorem by working out both sides, and both come to 7.</p>
+              <p>A MATLAB script that finds the high and low points of a curve and the area under it, and checks Green's Theorem.</p>
               <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/course-projects/tree/main/calculus" target="_blank" rel="noopener noreferrer" aria-label="Calculus in MATLAB code on GitHub">Code on GitHub</a></p>
             </div>
             <p class="work-meta"><span>23MAT107 course project</span> <span>Sep to Dec 2026</span></p>
@@ -286,7 +282,7 @@
           <li id="work-sms" class="work work-plain">
             <div class="work-text">
               <h4>Spam SMS detector</h4>
-              <p>A Python program that checks SMS text against regex patterns, adds up a spam score and labels the message. On 40 sample messages made with an AI tool, it got 35 right.</p>
+              <p>A Python program that scores an SMS with simple rules and marks it as spam or not. On 40 sample messages made with an AI tool, it got 35 right.</p>
               <p class="links"><a href="https://github.com/manavsinghchauhan692008-debug/course-projects/tree/main/spam-sms-detector" target="_blank" rel="noopener noreferrer" aria-label="Spam SMS detector code on GitHub">Code on GitHub</a></p>
             </div>
             <p class="work-meta"><span>23CSE101 mini-project</span> <span>Sep to Dec 2026</span></p>
@@ -294,7 +290,7 @@
           <li id="work-logic" class="work work-plain">
             <div class="work-text">
               <h4>Digital logic and Python lab</h4>
-              <p>Python scripts for truth tables, De Morgan's laws and Breadth-First Search, pseudocode tracing, and logic gate circuits with 7400 to 7432 ICs, simulated in Proteus.</p>
+              <p>Python scripts for truth tables and Breadth-First Search, and logic gate circuits simulated in Proteus.</p>
             </div>
             <p class="work-meta"><span>23CSE101 lab work</span> <span>Sep to Dec 2026</span></p>
           </li>
@@ -308,14 +304,14 @@
         <table class="skills">
           <thead><tr><th scope="col">Skill</th><th scope="col">What I can do</th><th scope="col">Where I used it</th></tr></thead>
           <tbody>
-            <tr><th scope="row">C, C++ and Python</th><td>C and C++ certification with Grade A+, and Python scripts for truth tables, BFS and spam SMS detection.</td><td><a href="#cert-cpp">C and C++ certificate</a>, <a href="#work-sms">spam SMS detector</a></td></tr>
-            <tr><th scope="row">Web development</th><td>Responsive HTML, CSS and JavaScript, SVG charts, and web apps that install and work offline (PWA).</td><td><a href="#shopsathi">ShopSathi</a>, <a href="#apni-bus">Apni Bus</a></td></tr>
-            <tr><th scope="row">Ranking and search</th><td>TOPSIS for ranking products, typo-tolerant search, a trust score that considers the number of reviews, and a cart that fits a budget.</td><td><a href="#shopsathi">ShopSathi</a></td></tr>
-            <tr><th scope="row">Git and deployment</th><td>Version control with Git and GitHub, and deploying on GitHub Pages and Netlify.</td><td><a href="#cert-stack">Future Stack workshop</a>, <a href="#apni-bus">Apni Bus</a>, <a href="#shopsathi">ShopSathi</a></td></tr>
-            <tr><th scope="row">AI-assisted development</th><td>Using AI coding tools, including Antigravity IDE, to build and test faster, and an introduction to adding AI agents to web apps.</td><td><a href="#cert-stack">Future Stack workshop</a></td></tr>
-            <tr><th scope="row">Embedded systems basics</th><td>TI-MSPM0 in Code Composer Studio: GPIO, timers, interrupts and ADC. ESP32 and Arduino projects simulated in Wokwi, Proteus and Tinkercad.</td><td><a href="#cert-ti">TI training</a>, <a href="#work-ble">BLE navigation</a></td></tr>
-            <tr><th scope="row">Calculus, MATLAB and Simulink</th><td>MATLAB scripts and plots, basic Simulink block diagrams, and writing technical reports.</td><td><a href="#work-calculus">Calculus</a>, <a href="#work-data">data cleaning</a>, <a href="#work-lamp">night lamp</a></td></tr>
-            <tr><th scope="row">Computational problem solving</th><td>Boolean algebra, De Morgan's laws, NAND and NOR gates, logic gate ICs, BFS, and tracing and debugging pseudocode.</td><td><a href="#work-logic">Digital logic lab</a></td></tr>
+            <tr><th scope="row">C, C++ and Python</th><td>C and C++ course with Grade A+, and Python programs for my course work.</td><td><a href="#cert-cpp">C and C++ certificate</a>, <a href="#work-sms">spam SMS detector</a></td></tr>
+            <tr><th scope="row">Web development</th><td>HTML, CSS and JavaScript pages that fit a phone and work offline.</td><td><a href="#shopsathi">ShopSathi</a>, <a href="#apni-bus">Apni Bus</a></td></tr>
+            <tr><th scope="row">Ranking and search</th><td>Ranking products with TOPSIS, and search that understands typos.</td><td><a href="#shopsathi">ShopSathi</a></td></tr>
+            <tr><th scope="row">Git and deployment</th><td>Git, GitHub, GitHub Pages and Netlify.</td><td><a href="#cert-stack">Future Stack workshop</a>, <a href="#apni-bus">Apni Bus</a>, <a href="#shopsathi">ShopSathi</a></td></tr>
+            <tr><th scope="row">AI-assisted development</th><td>Using AI coding tools, including Antigravity IDE, to build and test.</td><td><a href="#cert-stack">Future Stack workshop</a></td></tr>
+            <tr><th scope="row">Embedded systems basics</th><td>TI-MSPM0 basics in Code Composer Studio. ESP32 and Arduino in simulation.</td><td><a href="#cert-ti">TI training</a>, <a href="#work-ble">BLE navigation</a></td></tr>
+            <tr><th scope="row">Calculus, MATLAB and Simulink</th><td>MATLAB scripts and plots, and basic Simulink models.</td><td><a href="#work-calculus">Calculus</a>, <a href="#work-data">data cleaning</a>, <a href="#work-lamp">night lamp</a></td></tr>
+            <tr><th scope="row">Computational problem solving</th><td>Boolean algebra, logic gates, BFS and tracing pseudocode.</td><td><a href="#work-logic">Digital logic lab</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -334,25 +330,25 @@
           <button type="button" class="pic" data-gallery="cert"><img src="media/cert-ti-edgate.jpg" alt="Embedded systems certificate from EdGate Technologies and Texas Instruments, 16 to 20 November 2026" width="1400" height="990" loading="lazy" /></button>
           <h3>Embedded systems using TI Innovation Tools</h3>
           <p class="sub">EdGate Technologies and Texas Instruments, at Amrita Haridwar. 16 to 20 Nov 2026.</p>
-          <p>Five days of hands-on training on the TI-MSPM0 microcontroller: GPIO, timers, interrupts, ADC, and UART, SPI and I²C.</p>
+          <p>Five days of hands-on training on the TI-MSPM0 microcontroller.</p>
           <p class="links"><a href="media/ti-embedded-certificate.pdf" aria-label="Embedded systems certificate (PDF)" target="_blank" rel="noopener noreferrer">Certificate (PDF)</a></p>
         </article>
         <article id="cert-stack" class="cert">
           <button type="button" class="pic" data-gallery="cert"><img src="media/cert-future-stack.jpg" alt="Future Stack certificate from QuickRoll and Amrita Haridwar, 14 to 16 November 2026" width="1400" height="990" loading="lazy" /></button>
           <h3>Future Stack: AI, Vibe Code and Cloud</h3>
           <p class="sub">QuickRoll and Amrita School of Computing, Haridwar. 14 to 16 Nov 2026.</p>
-          <p>A 3-day workshop on frontend and backend basics, Git, building with AI tools, testing and cloud deployment.</p>
+          <p>A 3-day workshop on web basics, Git, AI tools and cloud deployment.</p>
           <p class="links"><a href="media/future-stack-certificate.pdf" aria-label="Future Stack certificate (PDF)" target="_blank" rel="noopener noreferrer">Certificate (PDF)</a><a href="https://www.amrita.edu/news/amrita-vishwa-vidyapeetham-haridwar-campus-hosts-three-day-hands-on-workshop-on-future-stack-ai-vibe-code-cloud/" target="_blank" rel="noopener noreferrer">Amrita news story</a></p>
         </article>
       </div>
-      <p class="also">I also attended the LEAP Foundation Workshop at Amrita Haridwar, 21 to 22 Oct 2026: two days on communication, clarity of purpose and student leadership.</p>
+      <p class="also">I also attended the two-day LEAP Foundation Workshop on communication and student leadership, 21 to 22 Oct 2026.</p>
     </section>
 
     <section class="section wrap split" id="academics">
       <h2>Education</h2>
       <div>
         <div class="schools">
-          <div><h3>Amrita Vishwa Vidyapeetham, Haridwar</h3><p>B.Tech in Computer Science and Engineering, 2026 to 2030</p></div>
+          <div><h3>Amrita Vishwa Vidyapeetham, Haridwar</h3><p>B.Tech in Computer Science and Engineering, 2026 to 2030<br />Learning now: OOP, discrete math and linear algebra</p></div>
           <div><h3>Delhi Public School, Haridwar</h3><p>Class XII, Non-Medical, 2026<br />Marks: 75.4%</p></div>
           <div><h3>Delhi Public School, Kathua</h3><p>Class X, 2023-24<br />Marks: 96.4%</p></div>
         </div>
@@ -380,12 +376,12 @@
     <section class="section wrap split" id="social-service">
       <h2>Activities</h2>
       <div>
-        <p class="lead-small">I'm an Event Planner in the campus Event Club and a Yoga Club member. I'm also an orator and give speeches. I competed in inter-group Tug of War and did community service through the Compassion in Action programme.</p>
+        <p class="lead-small">I'm an Event Planner in the campus Event Club and a Yoga Club member. I'm also an orator and give speeches.</p>
         <ul class="activities">
-          <li><h3>Campus events</h3><p>Coordinated schedules, logistics and on-ground work for the induction programme, Janmashtami, Ganesh Chaturthi, Diwali Garba Night and Nasha Mukt Yuva. Aug to Nov 2026.</p>
+          <li><h3>Campus events</h3><p>Helped plan and run the induction programme, Janmashtami, Ganesh Chaturthi, Diwali Garba Night and Nasha Mukt Yuva. Aug to Nov 2026.</p>
             <p class="links"><a href="media/cert-nasha-mukt-yuva.jpg" data-gallery="pledge" data-caption="Nasha Mukt Yuva for Viksit Bharat pledge certificate (MY Bharat, Ministry of Youth Affairs and Sports)" target="_blank" rel="noopener noreferrer">Nasha Mukt Yuva pledge certificate</a></p></li>
-          <li><h3>Gandhi Jayanti cleanliness drive</h3><p>Cleared roadside plastic waste with teammates in Sitapur, Haridwar, and coordinated disposal with the municipal collection truck. 2 Oct 2026.</p></li>
-          <li><h3>Gurudwara and langar seva</h3><p>Served elders and offered refreshments at Gol Gurudwara with classmates, and did 2 hours of Guru Nanak Jayanti langar kitchen seva on 24 Nov 2026.</p></li>
+          <li><h3>Gandhi Jayanti cleanliness drive</h3><p>Cleared roadside plastic waste with teammates in Sitapur, Haridwar. 2 Oct 2026.</p></li>
+          <li><h3>Gurudwara and langar seva</h3><p>Served at Gol Gurudwara with classmates, and did 2 hours of langar kitchen seva on Guru Nanak Jayanti, 24 Nov 2026.</p></li>
         </ul>
       </div>
     </section>
